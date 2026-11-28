@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wlyzs.fateyourself.com/sitemap.xml

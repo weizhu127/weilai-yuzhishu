@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">玄音绕梁</title>
+  <desc id="desc">回响绕梁造型的方形品牌标识</desc>
+  <rect x="2" y="2" width="60" height="60" fill="none" stroke="#171512" stroke-width="2"/>
+  <path d="M14 47V17h13c12 0 22 7 22 18 0 8-6 14-14 14-7 0-12-4-12-10 0-5 4-9 9-9 4 0 7 3 7 6 0 3-2 5-5 5" fill="none" stroke="#1248c8" stroke-width="4" stroke-linecap="square"/>
+  <circle cx="34" cy="36" r="3.5" fill="#c52b1e"/>
+  <path d="M14 24h8M14 32h8M14 40h8" stroke="#171512" stroke-width="2"/>
+</svg>

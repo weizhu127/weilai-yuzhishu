@@ -1,0 +1,8 @@
+.DS_Store
+*.zip
+.openai/
+dist/assets/pages/
+dist/assets/readings/
+dist/assets/readings-preview/
+dist/proofread.*
+dist/readings-preview.*

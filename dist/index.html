@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f1eadb" />
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="description" content="依《未来预知术》原书占法，三次取上卦、下卦与爻位，并查阅原书签文。" />
+    <link rel="canonical" href="https://wlyzs.fateyourself.com/" />
+    <link rel="sitemap" type="application/xml" href="sitemap.xml" />
+    <title>未来预知术 · 原书占法</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="masthead">
+      <div class="edition">COMPLETE / 384</div>
+      <h1>未来预知术</h1>
+      <a class="brand-signature" href="https://www.xiaoyuzhoufm.com/podcast/683d69aa58e3eb3e768811f1" target="_blank" rel="noopener noreferrer" aria-label="前往玄音绕梁小宇宙播客页面">
+        <img src="assets/xuanyin-logo.png" alt="" width="56" height="56" />
+        <span class="brand-wordmark">
+          <strong>玄音绕梁</strong>
+          <small>XUAN YIN RAO LIANG</small>
+        </span>
+      </a>
+      <div class="seal">諸葛亮<br />著<br /><i></i>邵雍<br />演</div>
+      <p>武侯诸葛亮著 · 邵雍演</p>
+    </header>
+
+    <main>
+      <section id="ritualPanel" class="panel ritual-panel is-active" aria-labelledby="ritualTitle">
+        <div class="step-mark">序 / 净</div>
+        <div class="ritual-copy">
+          <p class="eyebrow">BEFORE THE ORACLE</p>
+          <h2 id="ritualTitle">焚香净手</h2>
+          <p class="lead">凡占此卦，先净手定心。虔诚默告心中所想。点击香炉，待一缕烟起，再进入所问之事。</p>
+          <button id="ritualButton" class="primary-button" type="button">焚香净手</button>
+        </div>
+        <button id="incense" class="incense" type="button" aria-label="焚香净手">
+          <span class="smoke smoke-one"></span>
+          <span class="smoke smoke-two"></span>
+          <span class="stick"></span>
+          <span class="ember"></span>
+          <span class="burner"></span>
+        </button>
+      </section>
+
+      <section id="questionPanel" class="panel question-panel" aria-labelledby="questionTitle">
+        <div class="step-mark">一 / 问</div>
+        <div class="question-layout">
+          <div>
+            <p class="eyebrow">ONE QUESTION ONLY</p>
+            <h2 id="questionTitle">默告所问</h2>
+            <p class="lead">问题需要描述具体，一问起一卦，同一个问题不要反复占卦。</p>
+          </div>
+          <form id="questionForm" class="question-form">
+            <label for="questionInput">此刻所问</label>
+            <textarea id="questionInput" maxlength="160" required placeholder="例如：盒中所藏为何物？"></textarea>
+            <div class="question-footer">
+              <span id="questionCount">0 / 160</span>
+              <button class="primary-button" type="submit">封存此问</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section id="castingPanel" class="panel casting-panel" aria-labelledby="castingTitle">
+        <div class="step-mark">二 / 占</div>
+        <div class="casting-head">
+          <div>
+            <p class="eyebrow">THREE CASTS</p>
+            <h2 id="castingTitle">取上卦</h2>
+          </div>
+          <blockquote id="sealedQuestion"></blockquote>
+        </div>
+
+        <div class="casting-grid">
+          <div class="oracle-board">
+            <p id="castingGuide" class="casting-guide">依先天八卦次序依次摆放铜钱，取红色铜钱所在的卦为上卦。</p>
+            <div id="baguaWheel" class="bagua-wheel" aria-label="八卦盘">
+              <div class="diagram-title"><span>占</span><span>卦</span><span>式</span></div>
+              <div class="diagram-ring">
+                <img class="yin-yang" src="assets/taiji-book.svg" alt="依原书占卦式绘制的太极阴阳鱼" />
+                <div class="gua pos-1"><b>一</b></div>
+                <div class="gua pos-2"><b>二</b></div>
+                <div class="gua pos-3"><b>三</b></div>
+                <div class="gua pos-4"><b>四</b></div>
+                <div class="gua pos-5"><b>五</b></div>
+                <div class="gua pos-6"><b>六</b></div>
+                <div class="gua pos-7"><b>七</b></div>
+                <div class="gua pos-8"><b>八</b></div>
+                <div class="trigram-mark mark-1"><span>☰</span><em>乾</em></div>
+                <div class="trigram-mark mark-2"><span>☱</span><em>兑</em></div>
+                <div class="trigram-mark mark-3"><span>☲</span><em>离</em></div>
+                <div class="trigram-mark mark-4"><span>☳</span><em>震</em></div>
+                <div class="trigram-mark mark-5"><span>☴</span><em>巽</em></div>
+                <div class="trigram-mark mark-6"><span>☵</span><em>坎</em></div>
+                <div class="trigram-mark mark-7"><span>☶</span><em>艮</em></div>
+                <div class="trigram-mark mark-8"><span>☷</span><em>坤</em></div>
+                <div id="coinLayer" class="coin-layer" aria-hidden="true"></div>
+              </div>
+              <div class="diagram-caption">PRE-HEAVEN BAGUA / 先天八卦</div>
+            </div>
+            <div id="coinCounter" class="coin-counter" aria-live="polite">八钱未排</div>
+
+            <div id="lineStack" class="line-stack" aria-label="六爻盘" hidden>
+              <div class="line-row" data-line="6"><span>上</span><i></i><b class="line-coin-slot"></b></div>
+              <div class="line-row" data-line="5"><span>五</span><i></i><b class="line-coin-slot"></b></div>
+              <div class="line-row" data-line="4"><span>四</span><i></i><b class="line-coin-slot"></b></div>
+              <div class="line-row" data-line="3"><span>三</span><i></i><b class="line-coin-slot"></b></div>
+              <div class="line-row" data-line="2"><span>二</span><i></i><b class="line-coin-slot"></b></div>
+              <div class="line-row" data-line="1"><span>初</span><i></i><b class="line-coin-slot"></b></div>
+            </div>
+          </div>
+
+          <div class="casting-controls">
+            <ol class="cast-record">
+              <li id="upperRecord"><span>第一次</span><strong>上卦未定</strong></li>
+              <li id="lowerRecord"><span>第二次</span><strong>下卦未定</strong></li>
+              <li id="lineRecord" class="line-record-separator"><span>第三次</span><strong>爻位未定</strong></li>
+            </ol>
+            <button id="castButton" class="cast-button" type="button">
+              <span id="castButtonSmall">第一次</span>
+              <strong id="castButtonText">点击取上卦</strong>
+            </button>
+            <button id="revealButton" class="reveal-button" type="button" disabled>未来预知</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultPanel" class="panel result-panel" aria-labelledby="resultTitle">
+        <div class="step-mark">三 / 知</div>
+        <div class="result-head">
+          <div class="result-title-block">
+            <h2 id="resultTitle">坤巽</h2>
+            <p class="result-name-line">
+              <span id="resultTrigramPair"></span>
+              <strong id="resultHexagramName"></strong>
+            </p>
+            <p id="resultLabel" class="result-label">
+              <span id="resultBookLabel"></span>
+              <span class="result-changed-name"><small>变卦</small><strong id="resultChangedHexagram"></strong></span>
+            </p>
+            <dl class="result-meta">
+              <div><dt>上卦</dt><dd id="resultUpper"></dd></div>
+              <div><dt>下卦</dt><dd id="resultLower"></dd></div>
+              <div><dt>定爻</dt><dd id="resultLine"></dd></div>
+            </dl>
+          </div>
+          <div class="result-side">
+            <div class="result-frame result-hexagram-frame">
+              <section class="hexagram-section" aria-labelledby="originalHexagramCaption">
+                <header><span>本卦</span><strong id="originalHexagramCaption"></strong></header>
+                <div id="resultHexagram" class="result-hexagram"></div>
+              </section>
+              <div class="hexagram-divider" aria-hidden="true"></div>
+              <section class="hexagram-section changed-hexagram-section" aria-labelledby="changedHexagramCaption">
+                <header><span>变卦</span><strong id="changedHexagramCaption"></strong></header>
+                <div id="resultChangedDiagram" class="result-hexagram"></div>
+              </section>
+            </div>
+            <div class="result-frame result-question-frame">
+              <span>所问</span>
+              <blockquote id="resultQuestion"></blockquote>
+            </div>
+          </div>
+        </div>
+
+        <div class="source-layout text-only original-reading-layout">
+          <article class="original-reading-card" aria-labelledby="originalReadingHeading">
+            <header>
+              <h3 id="originalReadingHeading">原书断语</h3>
+              <span id="originalReadingLabel"></span>
+            </header>
+            <div class="original-reading-guide" aria-label="原书断语阅读说明">
+              <span class="guide-right"><b>右侧</b>诸葛亮断语</span>
+              <em>竖排原文 · 自右向左阅读</em>
+              <span class="guide-left"><b>左侧</b>邵雍推演</span>
+            </div>
+            <div id="originalReadingImages" class="original-reading-images"></div>
+          </article>
+        </div>
+
+        <section class="ai-copy-panel" aria-labelledby="aiCopyTitle">
+          <div class="ai-copy-copy">
+            <p class="eyebrow">REFERENCE ONLY</p>
+            <h3 id="aiCopyTitle">需要参考 AI 解读？</h3>
+            <p>此网页仅为爱好者提供便捷占测，不提供解答。如需参考 AI 解读，可一键复制提问词。AI 生成内容仅供参考。</p>
+          </div>
+          <div class="ai-copy-actions">
+            <button id="copyAIPromptButton" class="ai-copy-button" type="button"><span>01</span>复制 AI 提问词</button>
+            <p id="aiCopyStatus" class="ai-copy-status" aria-live="polite" hidden></p>
+            <p class="ai-screenshot-note">建议将上方原书断语截图一并发送给 AI，有助于获得更完整的参考解读。</p>
+          </div>
+        </section>
+
+        <div class="result-actions">
+          <button id="restartButton" class="text-button" type="button">重新焚香占问 ↗</button>
+        </div>
+      </section>
+    </main>
+
+    <section class="book-introduction" aria-labelledby="bookIntroductionTitle">
+      <header class="introduction-head">
+        <p class="eyebrow">WHAT THIS ORACLE IS</p>
+        <h2 id="bookIntroductionTitle">关于这本书的来历</h2>
+        <p>一直众说纷纭。相传，此书为诸葛亮躬耕南阳时所作，后经邵雍推演，又辗转流传海外，最终由南怀瑾获得并作序出版。但也有另一种说法：它不过是民国商人托诸葛亮与邵雍之名编撰的书，大家见仁见智。</p>
+      </header>
+      <div class="preface-grid">
+        <article class="preface preface-nan">
+          <header><span>01</span><h3>南怀瑾·出版记</h3></header>
+          <div class="preface-copy">
+            <p>人生世事，假使画分过去、现在、未来为三分段，则过去多追悔，未来不可知，所谓现在，亦但随逐时势运会而转，极少能尽如人意者。于是上下亿万年，纵横九大洲之人类，莫不设想未来，求其先知以为快。故无论宗教、哲学、科学如何发展，所谓先知者及预言者，终为世人所响往。我国先民求预知之道，相同于世界各民族祖先文化，大致多假借依通之术聊当神通，如占卜、卦签之斑斑可考也。</p>
+            <p>迨周文显扬《周易》以来，浸假而汇通于春秋后出之阴阳家言，因之以占卜而求预知之学，靡成一家之术者，如东汉时代焦赣之《易林》，京房之《易传》等作，相继问世。</p>
+            <p>一变再变，而形成《火珠林》卜卦等术数，大异周易之趣。然深邃焦京术数之易学者，固知其因时移世易，用原始周易之术数，已不足以概人事日繁之世，故不背易理而新创随时之说者也。</p>
+            <p>魏晋以降，《关朗易传》，滴继焦京等易学而再变，差可应世。迨乎宋代，邵雍乘时崛起，融贯易理、阴阳、风角诸术，别成一家之言。其大著如《皇极经世》，小术如后人托名之《河洛理数》等书，不一而足，风行数百年。明朝中叶以后，则复有《太乙数统宗》等术，比翼邵雍之学而并行，唯作者自逊其名，考证为难。</p>
+            <p>清朝以来，继周易签法，焦京余绪，邵子《河洛理数》、《太乙术数》等法则，愈演愈趋小径，大多皆以《卜签正宗》之金钱卜法为准，实为《火珠林》之遗术也。</p>
+            <p>晚清末造，占卜灵验之术，所见所知，颇有多家新著，然皆并行不悖，难论轩轾。要之，变而通之，神而明之，在乎其人，不在其定式。</p>
+            <p>近日旅居海外学人陈君得清，远寄《未来预知术》一书见赠，乃自搜购于域外之绝本，阅而不觉为之展颜。其术其辞，简明扼要，有如《易林》之隽永，有如《河洛理数》之平言，复有如神庙签诗之俚句，融通雅俗，颇堪玩味。作者虽不可考，然其玩索易理而有得者，亦至幽且深矣。与其秘作枕中鸿宝，何如公之于世，庶使吉人心力，不沉埋于未来，亦足乐也。是以付印，并为之记。</p>
+            <p class="preface-signature">中华民国六十九年岁次庚申冬月<br />南怀瑾记于台北</p>
+          </div>
+        </article>
+
+        <article class="preface preface-shao">
+          <header><span>02</span><h3>邵雍·序</h3></header>
+          <div class="preface-copy">
+            <p>余自读易以来，于河图洛书，频年探赜索隐，幸得悟厥神契。窥其蕴奥，自以为津津有味，故乐此不疲也。客岁王留守忽寄示汉诸葛武侯著未来预知术秘本，属为加演。疑即马前课也。及受而读之，乃知此成于南阳躬耕之顷，与军中所作之马前课迥异。</p>
+            <p>以八八六十四卦，演为三百八十四爻。爻各诗词一首，无语无指归，无意无寓记。一切治乱兴衰，胥得于言外求之，固不第区区趋避之方已也。昔尝咏梅花诗十首，句恨寥寥，数言犹不若侯之马前课，得侯此本，则博大精深，实兼有之。余因之喜不成寐。谨遵王留守来谕，详为演绎，而后趋之。仍命儿辈录一副本，用备耕余浏览。</p>
+            <p class="preface-signature">大宋熙宁二年秋九月<br />范阳邵雍尧夫序</p>
+          </div>
+        </article>
+
+        <article class="preface preface-france">
+          <header><span>03</span><h3>法兰西图书馆长·译叙</h3></header>
+          <div class="preface-copy">
+            <p>安南既属我法领。该国之古书珍物，为我军官携归者不少。余性好奇，自长图书馆后，因得纵览东西各国秘籍。偶见一册，名曰《未来预知术》，为蜀汉诸葛武侯所作。标题明得自安南。查东方古代伟人记，知武侯实中华有名人物，晓阴阳，通术数。</p>
+            <p>意者武侯征孟获时，军中必曾挟是书；返旆之际，遗其一二。安南距滇黔近，故得流传至彼欤？顾宋邵雍先生又为之演绎，并附序言矣。岂先生亦曾游滇中耶？是则余所费解者。书名预知，必不我欺。因借钞一分，付印以公同好。不十日而已售罄。其于吉凶祸福之道，灵验可知。兹当再版，爰叙述其始末如此。</p>
+            <p class="preface-signature">一千八百八十一年<br />法兰西巴黎图书馆长文学博士赫隆恩述</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bagua-knowledge" aria-labelledby="baguaKnowledgeTitle">
+      <header class="knowledge-head">
+        <p class="eyebrow">EIGHT TRIGRAMS / TWO ORDERS</p>
+        <h2 id="baguaKnowledgeTitle">八卦</h2>
+        <div class="knowledge-intro">
+          <p>卦者，挂也。言悬挂物象以示人，故谓之卦。</p>
+          <p>伏羲氏仰观天象、俯察地理，又观察动植物形态，近取诸身、远取诸物，于是作八卦。</p>
+          <p>卦由「—」（阳爻）和「--」（阴爻）两种符号组成，阳爻称「九」，阴爻称「六」，每一卦由三爻组成。</p>
+          <p>八卦两两相重，就构成六十四卦，共三百八十四爻。</p>
+        </div>
+      </header>
+
+      <section class="bagua-song" aria-labelledby="baguaSongTitle">
+        <h3 id="baguaSongTitle">八卦歌诀</h3>
+        <p><span>乾三连，坤六断。</span><span>震仰盂，艮覆碗。</span><span>兑上缺，巽下断。</span><span>离中虚，坎中满。</span></p>
+      </section>
+
+      <figure class="fuxi-hexagram-figure">
+        <img src="assets/fuxi-64-hexagrams.webp" alt="伏羲六十四卦方圆图" width="1095" height="1070" decoding="async" />
+        <figcaption>伏羲六十四卦方圆图</figcaption>
+      </figure>
+
+      <section class="bagua-meanings" aria-labelledby="baguaMeaningsTitle">
+        <h3 id="baguaMeaningsTitle">八卦象义</h3>
+        <div class="meaning-grid">
+          <article class="meaning-item">
+            <header><span>一</span><b>☰</b><h4>乾卦</h4><em>金</em></header>
+            <dl class="meaning-list">
+              <div><dt>天时</dt><dd>天、冰、雹、霰</dd></div><div><dt>地理</dt><dd>西北方、京都、大郡、形胜之地、高亢之所</dd></div><div><dt>人物</dt><dd>君、父、大人、老人、长者、宦者、名人、公门人</dd></div><div><dt>人事</dt><dd>刚健武勇、果决、多动少静</dd></div><div><dt>身体</dt><dd>首、骨、肺</dd></div><div><dt>时序</dt><dd>秋、九十月之交、戌亥年月之时、五金年月日时</dd></div><div><dt>动物</dt><dd>马、天鹅、狮子、象</dd></div><div><dt>静物</dt><dd>金玉、宝珠、圆物、木果、刚物、冠、镜</dd></div><div><dt>屋舍</dt><dd>公厕、楼台、高堂、大厦、驿宿、西北方向的屋室</dd></div><div><dt>数目</dt><dd>一四九</dd><dt>五味</dt><dd>辛、辣</dd><dt>色彩</dt><dd>大红、黑</dd></div>
+            </dl>
+          </article>
+
+          <article class="meaning-item">
+            <header><span>二</span><b>☷</b><h4>坤卦</h4><em>土</em></header>
+            <dl class="meaning-list">
+              <div><dt>天时</dt><dd>阴云、雾气、冰霜</dd></div><div><dt>地理</dt><dd>田野、乡里、平地、西南方</dd></div><div><dt>人物</dt><dd>老母、后母、农夫、乡人、众人、老妇人、大腹人</dd></div><div><dt>人事</dt><dd>吝啬、柔顺、懦弱、众多、小人</dd></div><div><dt>身体</dt><dd>腹、脾、肉、胃</dd></div><div><dt>时序</dt><dd>辰戌丑未月、未申年月日时、八五十月日</dd></div><div><dt>静物</dt><dd>方物、柔物、布帛、五谷、舆（车）父、瓦器</dd></div><div><dt>动物</dt><dd>牛、百兽、牡马</dd></div><div><dt>屋舍</dt><dd>西南方、村居、田舍、矮屋、土阶、仓库</dd></div><div><dt>数目</dt><dd>八五</dd><dt>五味</dt><dd>甘</dd><dt>色彩</dt><dd>黄、黑</dd></div>
+            </dl>
+          </article>
+
+          <article class="meaning-item">
+            <header><span>三</span><b>☳</b><h4>震卦</h4><em>木</em></header>
+            <dl class="meaning-list">
+              <div><dt>天时</dt><dd>雷</dd></div><div><dt>地理</dt><dd>东方、树木、闹市、大途、竹林、草木茂盛之所</dd></div><div><dt>人物</dt><dd>长男</dd></div><div><dt>人事</dt><dd>起动、怒、虚惊、鼓噪、多动少静</dd></div><div><dt>身体</dt><dd>足、肚、头发、声音</dd></div><div><dt>时序</dt><dd>春二月、卯年月日时、四八月日</dd></div><div><dt>静物</dt><dd>木竹、苇、乐器（竹木）、花草繁鲜之物、核</dd></div><div><dt>动物</dt><dd>龙、蛇、百虫、马鸣</dd></div><div><dt>屋舍</dt><dd>东向之居、山林之处、楼阁</dd></div><div><dt>数目</dt><dd>四八三</dd><dt>五味</dt><dd>甘、酸</dd><dt>色彩</dt><dd>黑青、绿碧</dd></div>
+            </dl>
+          </article>
+
+          <article class="meaning-item">
+            <header><span>四</span><b>☴</b><h4>巽卦</h4><em>木</em></header>
+            <dl class="meaning-list">
+              <div><dt>天时</dt><dd>风</dd></div><div><dt>地理</dt><dd>东南方之地、草木茂秀之所、花果菜园</dd></div><div><dt>人物</dt><dd>长女、秀士、寡妇之人、山林仙道之人、僧道</dd></div><div><dt>人事</dt><dd>柔和、不定、鼓舞、利市三倍、进退不果</dd></div><div><dt>身体</dt><dd>肱、股、气、风疾</dd></div><div><dt>时序</dt><dd>春夏之交、二五八之时月日、三月底巳月日时、四月</dd></div><div><dt>静物</dt><dd>木雷、绳、直物、长物、竹木、工巧之器、臭、鸡毛、帆、扇、臼</dd></div><div><dt>动物</dt><dd>鸡、百禽、山林中之禽虫、蛇</dd></div><div><dt>屋舍</dt><dd>东南向之居、寺观楼台、山林之居</dd></div><div><dt>数目</dt><dd>五三八</dd><dt>五味</dt><dd>酸</dd><dt>色彩</dt><dd>青绿、碧、洁白</dd></div>
+            </dl>
+          </article>
+
+          <article class="meaning-item">
+            <header><span>五</span><b>☵</b><h4>坎卦</h4><em>水</em></header>
+            <dl class="meaning-list">
+              <div><dt>天时</dt><dd>月、雨、雪、露、霜、水</dd></div><div><dt>地理</dt><dd>北方、江湖、溪涧、泉井、卑湿之地、沟渎、池沼、有水之处</dd></div><div><dt>人物</dt><dd>中男、江湖之人、舟人、盗贼、匪</dd></div><div><dt>人事</dt><dd>险陷卑下、外示以柔、内序以利、漂泊不成、随波逐流</dd></div><div><dt>身体</dt><dd>耳、血、肾</dd></div><div><dt>时序</dt><dd>冬十一月、子年月日、六月日</dd></div><div><dt>静物</dt><dd>水带子核之物、马轮、矮柔之物、洒器、水具、工、楝、丛棘、藜、桎梏、盐、洒</dd></div><div><dt>动物</dt><dd>猪、鱼、水中之物、狐、水族</dd></div><div><dt>屋舍</dt><dd>向北之居、近水、水阁、江楼、茶酒、长器、宅中湿地之处</dd></div><div><dt>数目</dt><dd>一六</dd><dt>五味</dt><dd>碱酸</dd><dt>色彩</dt><dd>黑</dd></div>
+            </dl>
+          </article>
+
+          <article class="meaning-item">
+            <header><span>六</span><b>☲</b><h4>离卦</h4><em>火</em></header>
+            <dl class="meaning-list">
+              <div><dt>天时</dt><dd>日、电、虹、霓、霞</dd></div><div><dt>地理</dt><dd>南方、干亢之地、窖、炉冶之所、向阳处</dd></div><div><dt>人物</dt><dd>中女、文人、大腹、目疾人、甲胄之人（军人）</dd></div><div><dt>人事</dt><dd>文化之所、聪明才学、相见虚心、书事、美丽</dd></div><div><dt>身体</dt><dd>目、心、上焦</dd></div><div><dt>时序</dt><dd>夏五月、火年月日时、三二七日</dd></div><div><dt>静物</dt><dd>火、书、文、甲骨、干戈、槁木、槁衣、干燥之物</dd></div><div><dt>动物</dt><dd>雉（野鸡）、龟、螯、蚌、蟹</dd></div><div><dt>屋舍</dt><dd>南向之居、阳明之宅、明窗、虚室</dd></div><div><dt>数目</dt><dd>三二七</dd><dt>五味</dt><dd>苦</dd><dt>色彩</dt><dd>赤、紫</dd></div>
+            </dl>
+          </article>
+
+          <article class="meaning-item">
+            <header><span>七</span><b>☶</b><h4>艮卦</h4><em>土</em></header>
+            <dl class="meaning-list">
+              <div><dt>天时</dt><dd>云、雾、山岚</dd></div><div><dt>地理</dt><dd>山径路近山城、丘陵、坟墓、东北方、门阙</dd></div><div><dt>人物</dt><dd>少男、闲人、山中人、童子</dd></div><div><dt>人事</dt><dd>阻隔、宁静、进退不决、反背、止住、不见</dd></div><div><dt>身体</dt><dd>手指、骨、鼻、背</dd></div><div><dt>时序</dt><dd>冬春之月、十二月丑寅年月日时、七五月日、土年月日时</dd></div><div><dt>静物</dt><dd>土石、瓜果、黄物、土中之物、闾寺、木生之物、藤生之瓜</dd></div><div><dt>动物</dt><dd>虎、狗、鼠、百兽、黔啄之物、狐</dd></div><div><dt>屋舍</dt><dd>东北方之居、山居近石、近路之宅</dd></div><div><dt>数目</dt><dd>五十七</dd><dt>五味</dt><dd>甘</dd><dt>色彩</dt><dd>黄</dd></div>
+            </dl>
+          </article>
+
+          <article class="meaning-item">
+            <header><span>八</span><b>☱</b><h4>兑卦</h4><em>金</em></header>
+            <dl class="meaning-list">
+              <div><dt>天时</dt><dd>雨泽、新月、星</dd></div><div><dt>地理</dt><dd>泽、水际、缺池、废井、山崩破裂之地、其地为刚卤</dd></div><div><dt>人物</dt><dd>少女、妾、歌伎、伶人、译人、巫师、奴仆、婢</dd></div><div><dt>人事</dt><dd>喜悦、口舌、毁毁、旁说、饮食</dd></div><div><dt>身体</dt><dd>舌、口、喉、肺、痰、涎</dd></div><div><dt>时序</dt><dd>秋八月、酉年月日时、金年月日、二四九月日</dd></div><div><dt>静物</dt><dd>金刀、金类乐器、废物、缺器之物、带口之物、毁拆之物</dd></div><div><dt>动物</dt><dd>羊、泽中之物</dd></div><div><dt>屋舍</dt><dd>西向之居、近泽之居、败墙壁宅、户有损</dd></div><div><dt>数目</dt><dd>四二九</dd><dt>五味</dt><dd>辛、辣</dd><dt>色彩</dt><dd>白</dd></div>
+            </dl>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <footer>
+      <div class="footer-brand">
+        <img src="assets/xuanyin-logo.png" alt="" width="32" height="32" />
+        <b>玄音绕梁</b>
+        <em>欢迎关注玄音绕梁公众号和播客</em>
+      </div>
+      <div class="footer-actions" aria-label="关注玄音绕梁">
+        <button id="wechatButton" class="footer-action" type="button">关注公众号</button>
+        <a class="footer-action" href="https://www.xiaoyuzhoufm.com/podcast/683d69aa58e3eb3e768811f1" target="_blank" rel="noopener noreferrer">收听播客</a>
+      </div>
+      <span id="footerReading">64卦取6爻　384签定乾坤</span>
+    </footer>
+
+    <dialog id="wechatDialog" class="wechat-dialog" aria-labelledby="wechatDialogTitle">
+      <div class="wechat-dialog-head">
+        <div><span>WECHAT</span><h2 id="wechatDialogTitle">关注玄音绕梁</h2></div>
+        <button id="wechatCloseButton" type="button" aria-label="关闭公众号二维码">关闭</button>
+      </div>
+      <img src="assets/xuanyin-wechat-qr.jpg" alt="玄音绕梁微信公众号二维码" width="430" height="430" />
+      <p>打开微信扫一扫，或保存二维码后在微信中识别。</p>
+    </dialog>
+
+    <script src="assets/readings-v2/manifest.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
